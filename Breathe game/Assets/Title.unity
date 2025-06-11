@@ -404,7 +404,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.01
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -501,15 +501,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   aCs:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: d335c049e05494ee5b1b2b07b2d114a4, type: 3}
+  - {fileID: 8300000, guid: 694e63398c367451da062a920dd81a29, type: 3}
+  - {fileID: 8300000, guid: 85e80b9d7bda64ff78907ec58395fff3, type: 3}
+  - {fileID: 8300000, guid: 40000025e8971407695cada3c8acd1a1, type: 3}
+  - {fileID: 8300000, guid: 8257dcab1d40d411bb156b6221fcad3f, type: 3}
+  - {fileID: 8300000, guid: 65e84b1f674164108a9eda7c052fd138, type: 3}
+  - {fileID: 8300000, guid: 68fb70b8d7b5b4943a7240508d4fa2c9, type: 3}
+  - {fileID: 8300000, guid: 1384206837cd34be2bdade9f461841a0, type: 3}
+  - {fileID: 8300000, guid: b066f299e1af045f3b70e16969b43c20, type: 3}
 --- !u!1 &1488531617
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,7 +707,7 @@ AudioSource:
   m_audioClip: {fileID: 8300000, guid: 6620c86e5368d4e72ac7882a7ee26f32, type: 3}
   m_Resource: {fileID: 8300000, guid: 6620c86e5368d4e72ac7882a7ee26f32, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.1
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 1
   Mute: 0
