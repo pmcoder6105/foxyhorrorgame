@@ -11,13 +11,10 @@ public class BreatheController : MonoBehaviour
     private float currentHoldTime = 0f;
     private bool isHoldingBreath = false;
     [SerializeField] GameObject arms;
-    [SerializeField] GameObject leftArm;
-    [SerializeField] GameObject rightArm;
     [SerializeField] AudioClip[] firstGasp;
     [SerializeField] AudioClip[] breatheLoop;
     [SerializeField] AudioClip[] choke;
     AudioSource aS;
-    [SerializeField] Transform armBottom, armTop, leftArmBottom, leftArmTop, rightArmBottom, rightArmTop;
 
     void Start()
     {
@@ -26,7 +23,7 @@ public class BreatheController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) && !isHoldingBreath)
         {
             StartBreathHold();
         }
@@ -36,9 +33,12 @@ public class BreatheController : MonoBehaviour
             ContinueBreathHold();
         }
 
-        if (Input.GetKeyUp(KeyCode.Space))
+        if (isHoldingBreath)
         {
-            ReleaseBreathHold();
+            if (!Input.GetKey(KeyCode.Space))
+            {
+                ReleaseBreathHold();                
+            }
         }
     }
 
@@ -63,6 +63,7 @@ public class BreatheController : MonoBehaviour
 
     void StartBreathHold()
     {
+
         arms.GetComponent<Animator>().SetBool("armUp", true);
         // StartCoroutine(LerpTransform(arms.transform, arms.transform, armTop, 0.5f));
         // StartCoroutine(LerpTransform(leftArm.transform, leftArm.transform, leftArmTop, 0.5f));
@@ -76,7 +77,7 @@ public class BreatheController : MonoBehaviour
 
     private IEnumerator StartBreathHoldIE()
     {
-        yield return new WaitUntil(() => isHoldingBreath == false);
+        //yield return new WaitUntil(() => isHoldingBreath == false);
 
         yield return new WaitForSeconds(1f);
         isHoldingBreath = true;
@@ -113,8 +114,8 @@ public class BreatheController : MonoBehaviour
 
     private IEnumerator ReleaseBreathHoldIE()
     {
-        yield return new WaitUntil(() => isHoldingBreath == true);
-        yield return new WaitForSeconds(1f);
+        //yield return new WaitUntil(() => isHoldingBreath == true);
+        yield return new WaitForSeconds(0.75f);
         isHoldingBreath = false;
         currentHoldTime = 0f;
         Debug.Log("Breath hold released");
