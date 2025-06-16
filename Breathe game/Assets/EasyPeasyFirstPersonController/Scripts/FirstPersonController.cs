@@ -66,6 +66,7 @@ namespace EasyPeasyFirstPersonController
         private float slideSpeedVelocity;
         private float currentTiltAngle;
         private float tiltVelocity;
+        //public float moveSpeed = 0f;
 
         public float CurrentCameraHeight => isCrouching || isSliding ? crouchCameraHeight : originalCameraParentHeight;
 
@@ -229,6 +230,7 @@ namespace EasyPeasyFirstPersonController
 
             float currentSpeed = isCrouching ? crouchSpeed : (isSprinting ? sprintSpeed : walkSpeed);
             if (!isMove) currentSpeed = 0f;
+            //moveSpeed = currentSpeed;
 
             Vector3 direction = new Vector3(moveInput.x, 0f, moveInput.y);
             Vector3 moveVector = transform.TransformDirection(direction) * currentSpeed;

@@ -14,11 +14,31 @@ public class BreatheController : MonoBehaviour
     [SerializeField] AudioClip[] firstGasp;
     [SerializeField] AudioClip[] breatheLoop;
     [SerializeField] AudioClip[] choke;
-    AudioSource aS;
+    [SerializeField] CrossfadeAudiosource audioManager;
 
-    void Start()
+    [SerializeField] AudioClip standingStill;
+    [SerializeField] AudioClip running;
+    [SerializeField] AudioClip heartbeat;
+    [SerializeField] AudioClip exhale;
+    [SerializeField] AudioClip[] holdBreath;
+    private bool isMoving = false;
+    AudioSource heartbeatSource;
+    [SerializeField] float movementVolume = 0.5f;
+    [SerializeField] float playerSoundVolume = 1f;
+
+
+    /*
+        Slow breathing when you stand still
+        Fast breathing when you walk
+        When you start holding, gasp sfx + heartbeat
+        At specific milestones at Continue, add choke that gets worse (array with indexes that correspond to struggle) and increased heartbreath
+        When you release, deep exhale
+    */
+
+
+    void Awake()
     {
-        aS = this.GetComponent<AudioSource>();
+        audioManager.GetComponent<AudioSource>().volume = movementVolume;
     }
 
     void Update()
@@ -37,38 +57,33 @@ public class BreatheController : MonoBehaviour
         {
             if (!Input.GetKey(KeyCode.Space))
             {
-                ReleaseBreathHold();                
+                ReleaseBreathHold();
+            }
+        }
+
+        if (!isHoldingBreath)
+        {
+            if (!(Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D)) && isMoving)
+            {
+                audioManager.Fade(standingStill, movementVolume, true);
+                isMoving = false;
+            }
+            else if ((Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D)) && !isMoving)
+            {
+                audioManager.Fade(running, movementVolume, true);
+                isMoving = true;
             }
         }
     }
 
-    public IEnumerator LerpTransform(Transform target, Transform from, Transform to, float duration)
-    {
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            float t = elapsed / duration;
-            target.position = Vector3.Lerp(from.position, to.position, t);
-            target.rotation = Quaternion.Slerp(from.rotation, to.rotation, t);
-
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-
-        // Ensure final position/rotation is exact
-        target.position = to.position;
-        target.rotation = to.rotation;
-    }
+    
 
     void StartBreathHold()
     {
 
         arms.GetComponent<Animator>().SetBool("armUp", true);
-        // StartCoroutine(LerpTransform(arms.transform, arms.transform, armTop, 0.5f));
-        // StartCoroutine(LerpTransform(leftArm.transform, leftArm.transform, leftArmTop, 0.5f));
-        // StartCoroutine(LerpTransform(rightArm.transform, rightArm.transform, rightArmTop, 0.5f));
-        StartCoroutine(nameof(StartBreathHoldIE));
+        
+        StartCoroutine(StartBreathHoldIE());
         // Trigger screen effect / monster logic here
 
         
@@ -116,6 +131,7 @@ public class BreatheController : MonoBehaviour
     {
         //yield return new WaitUntil(() => isHoldingBreath == true);
         yield return new WaitForSeconds(0.75f);
+        //audioManager.FadeIn(audioManager.GetComponent<AudioSource>(), 1f);
         isHoldingBreath = false;
         currentHoldTime = 0f;
         Debug.Log("Breath hold released");
