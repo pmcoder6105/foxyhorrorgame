@@ -42,13 +42,17 @@ public class BreatheController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && !isHoldingBreath)
-        {
-            StartBreathHold();
-        }
+        // if (Input.GetKeyDown(KeyCode.Space) && !isHoldingBreath)
+        // {
+        //     StartBreathHold();
+        // }
 
         if (Input.GetKey(KeyCode.Space))
         {
+
+            if (!isHoldingBreath)
+                StartBreathHold();
+
             ContinueBreathHold();
         }
 
