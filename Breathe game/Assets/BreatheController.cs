@@ -14,7 +14,8 @@ public class BreatheController : MonoBehaviour
     [SerializeField] AudioClip[] firstGasp;
     [SerializeField] AudioClip[] breatheLoop;
     [SerializeField] AudioClip[] choke;
-    [SerializeField] CrossfadeAudiosource audioManager;
+    [SerializeField] CrossfadeAudiosource movementAudioManager;
+    [SerializeField] CrossfadeAudiosource breathingAudioManager;
 
     [SerializeField] AudioClip standingStill;
     [SerializeField] AudioClip running;
@@ -38,7 +39,7 @@ public class BreatheController : MonoBehaviour
 
     void Awake()
     {
-        audioManager.GetComponent<AudioSource>().volume = movementVolume;
+        movementAudioManager.GetComponent<AudioSource>().volume = movementVolume;
     }
 
     void Update()
@@ -65,12 +66,12 @@ public class BreatheController : MonoBehaviour
         {
             if (!(Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D)) && isMoving)
             {
-                audioManager.Fade(standingStill, movementVolume, true);
+                movementAudioManager.Fade(standingStill, movementVolume, true);
                 isMoving = false;
             }
             else if ((Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D)) && !isMoving)
             {
-                audioManager.Fade(running, movementVolume, true);
+                movementAudioManager.Fade(running, movementVolume, true);
                 isMoving = true;
             }
         }
@@ -93,8 +94,15 @@ public class BreatheController : MonoBehaviour
     private IEnumerator StartBreathHoldIE()
     {
         //yield return new WaitUntil(() => isHoldingBreath == false);
-
+        breathingAudioManager.GetComponent<AudioSource>().PlayOneShot(holdBreath[Random.Range(0, holdBreath.Length - 1)]);
+        foreach (AudioSource aS in movementAudioManager.activeSources) {
+            if (aS != null)
+            {
+                movementAudioManager.FadeOut(aS, 1f);                
+            }
+        }
         yield return new WaitForSeconds(1f);
+        breathingAudioManager.GetComponent<AudioSource>().PlayOneShot(heartbeat);
         isHoldingBreath = true;
         currentHoldTime = 0f;
         Debug.Log("Breath hold started");
@@ -130,7 +138,11 @@ public class BreatheController : MonoBehaviour
     private IEnumerator ReleaseBreathHoldIE()
     {
         //yield return new WaitUntil(() => isHoldingBreath == true);
+        breathingAudioManager.FadeOut(breathingAudioManager.GetComponent<AudioSource>(), 0.75f);
         yield return new WaitForSeconds(0.75f);
+        //foreach (AudioSource aS in movementAudioManager.activeSources) {
+        //    movementAudioManager.FadeIn(aS, 0.75f);
+        //}
         //audioManager.FadeIn(audioManager.GetComponent<AudioSource>(), 1f);
         isHoldingBreath = false;
         currentHoldTime = 0f;

@@ -4,6 +4,14 @@ using UnityEngine;
 
 public class CrossfadeAudiosource : MonoBehaviour
 {
+
+    public List<AudioSource> activeSources = new List<AudioSource>();
+
+    void Awake()
+    {
+        activeSources.Add(GetComponent<AudioSource>());
+    }
+
     public void Fade(AudioClip clip, float volume, bool loop)
     {
         StartCoroutine(FadeIt(clip, volume, loop));
@@ -13,6 +21,7 @@ public class CrossfadeAudiosource : MonoBehaviour
 
         ///Add new audiosource and set it to all parameters of original audiosource
         AudioSource fadeOutSource = gameObject.AddComponent<AudioSource>();
+        activeSources.Add(fadeOutSource);
         fadeOutSource.clip = GetComponent<AudioSource>().clip;
         fadeOutSource.time = GetComponent<AudioSource>().time;
         fadeOutSource.volume = GetComponent<AudioSource>().volume;
@@ -32,13 +41,14 @@ public class CrossfadeAudiosource : MonoBehaviour
         //begin fading in original audiosource with new clip as we fade out new audiosource with old clip
         while (t < 0.98f)
         {
-            t = Mathf.Lerp(t, 5f, Time.deltaTime * 0.2f);
+            t = Mathf.Lerp(t, 7f, Time.deltaTime * 0.2f);
             fadeOutSource.volume = Mathf.Lerp(v, 0f, t);
             GetComponent<AudioSource>().volume = Mathf.Lerp(0f, volume, t);
             yield return null;
         }
         GetComponent<AudioSource>().volume = volume;
         //destroy the fading audiosource
+        activeSources.Remove(fadeOutSource);
         Destroy(fadeOutSource);
         yield break;
     }
