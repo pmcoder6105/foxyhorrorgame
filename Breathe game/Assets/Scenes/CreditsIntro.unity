@@ -342,8 +342,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292130766
-  m_fontColor: {r: 0.80921054, g: 0.71662515, b: 0.8301887, a: 1}
+    rgba: 4279438483
+  m_fontColor: {r: 0.5754717, g: 0.046146322, b: 0.0728656, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -589,7 +589,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!82 &1435507986
 AudioSource:
   m_ObjectHideFlags: 0
@@ -779,7 +779,7 @@ MonoBehaviour:
   zoomInStartDelay: 1
   zoomOutDuration: 2
   zoomOutStartDelay: 1
-  startDelay: 9
+  startDelay: 6.5
   effectType: 0
   slideDirection: 0
 --- !u!114 &1686282743
@@ -813,8 +813,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292130766
-  m_fontColor: {r: 0.80921054, g: 0.71662515, b: 0.8301887, a: 1}
+    rgba: 4279438483
+  m_fontColor: {r: 0.5754717, g: 0.046146322, b: 0.0728656, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -949,7 +949,7 @@ MonoBehaviour:
   fullText: This game contains loud noises, flashing lights, and maybe some jumpscares
     too!
   uiText: {fileID: 1898056173}
-  typingDuration: 5
+  typingDuration: 2.5
   slideInDuration: 2
   slideInStartDelay: 0.5
   fadeInDuration: 3
@@ -994,8 +994,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292130766
-  m_fontColor: {r: 0.80921054, g: 0.71662515, b: 0.8301887, a: 1}
+    rgba: 4279438483
+  m_fontColor: {r: 0.5754717, g: 0.046146322, b: 0.0728656, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1082,7 +1082,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1966397341
 MonoBehaviour:
   m_ObjectHideFlags: 0
