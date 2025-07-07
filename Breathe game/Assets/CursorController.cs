@@ -15,6 +15,12 @@ public class CursorController : MonoBehaviour
     public GameObject normalCursor; 
 
     private RaycastHit hitInfo;
+    
+    void Awake()
+    {
+        if (interactionPrompt != null)
+            interactionPrompt.SetActive(false);
+    }
 
     void Update()
     {
