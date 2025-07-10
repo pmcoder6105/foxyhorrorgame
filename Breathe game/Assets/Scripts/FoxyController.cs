@@ -18,10 +18,17 @@ public class FoxyController : MonoBehaviour
     private bool lockedFromCranks = false;
     public bool canEnterSafeRoom = false;
 
+    [SerializeField] private AudioClip[] stompSFX;
+
     void Start()
     {
         if (agent == null) agent = GetComponent<NavMeshAgent>();
         GoToNextPatrolPoint();
+    }
+
+    public void Stomp()
+    {
+        GetComponent<AudioSource>().PlayOneShot(stompSFX[Random.Range(0, stompSFX.Length)]);
     }
 
     void Update()
