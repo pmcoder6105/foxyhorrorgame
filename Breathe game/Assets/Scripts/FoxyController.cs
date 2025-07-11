@@ -9,16 +9,26 @@ public class FoxyController : MonoBehaviour
     public Transform player;
     public NavMeshAgent agent;
 
-    [Header("Behavior Settings")]
-    public float noticeDistance = 8f;
-    public LayerMask obstructionMask;
+    [Header("Detection Settings")]
+    //public float proximityRadius = 10f;
+    //public LayerMask obstructionMask;
 
-    private int currentPatrolIndex = 0;
-    private bool isLockedOn = false;
-    private bool lockedFromCranks = false;
+    [Header("State")]
+    public int currentPatrolIndex = 0;
+    public bool isLockedOn = false;
+    public bool lockedFromCranks = false;
+    public bool playerInsideCone = false;
+    public bool playerInsideProximity = false;
+
+    [Header("Safe Room")]
     public bool canEnterSafeRoom = false;
 
-    [SerializeField] private AudioClip[] stompSFX;
+    // Hook for camera shake/effects
+    //public PlayerEffectsManager playerEffects;
+    
+    //[SerializeField] private AudioClip[] stompSFX;
+    [SerializeField] private Animator animator;
+    [SerializeField] private FieldOfView fov;
 
     void Start()
     {
@@ -26,18 +36,15 @@ public class FoxyController : MonoBehaviour
         GoToNextPatrolPoint();
     }
 
-    public void Stomp()
-    {
-        GetComponent<AudioSource>().PlayOneShot(stompSFX[Random.Range(0, stompSFX.Length)]);
-    }
-
     void Update()
     {
         if (!isLockedOn)
         {
             Patrol();
-
-            CheckLineOfSight();
+            if (playerInsideProximity && fov.canSeePlayer)
+            {
+                LockOn(false);
+            }
         }
         else
         {
@@ -62,21 +69,6 @@ public class FoxyController : MonoBehaviour
         currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
     }
 
-    void CheckLineOfSight()
-    {
-        Vector3 dirToPlayer = player.position - transform.position;
-        float distToPlayer = dirToPlayer.magnitude;
-
-        if (distToPlayer <= noticeDistance)
-        {
-            if (!Physics.Raycast(transform.position, dirToPlayer.normalized, distToPlayer, obstructionMask))
-            {
-                Debug.Log("Foxy has clear line of sight! Locking on.");
-                LockOn(fromCranks: false);
-            }
-        }
-    }
-
     void ChasePlayer()
     {
         agent.destination = player.position;
@@ -89,44 +81,33 @@ public class FoxyController : MonoBehaviour
 
         if (fromCranks)
         {
-            canEnterSafeRoom = true;  // Cranks override safe room
+            canEnterSafeRoom = true;  // Crank override: safe room useless
         }
         else
         {
-            canEnterSafeRoom = false; // Sighted player can still hide
+            canEnterSafeRoom = false; // Player can still hide
+            agent.speed = 17.5f;
+            animator.SetBool("isChasing", true);
         }
 
-        Debug.Log($"Foxy locked on! Cranks? {lockedFromCranks}");
+        Debug.Log($"Foxy is locked on! Cranks? {lockedFromCranks}");
     }
 
     public void OnCranksLeftLoose()
     {
-        Debug.Log("Cranks left loose — Foxy overrides safe room!");
+        Debug.Log("Cranks left loose! Foxy overrides safe room.");
         LockOn(fromCranks: true);
     }
 
-    private void OnTriggerEnter(Collider other)
+    public void PlayerEnteredSafeRoom()
     {
-        if (other.CompareTag("SafeRoomDoor"))
+        if (!lockedFromCranks && isLockedOn)
         {
-            if (lockedFromCranks)
-            {
-                Debug.Log("Foxy breaks into safe room! No escape.");
-                // Allowed to enter
-            }
-            else if (!canEnterSafeRoom)
-            {
-                agent.isStopped = true;
-                Debug.Log("Foxy won't enter safe room — player is safe for now.");
-            }
+            Debug.Log("Player reached safe room in time. Foxy gives up.");
+            isLockedOn = false;
+            GoToNextPatrolPoint();
         }
     }
 
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("SafeRoomDoor"))
-        {
-            agent.isStopped = false;
-        }
-    }
+    
 }
