@@ -71,7 +71,7 @@ public class FoxyController : MonoBehaviour
 
     void ChasePlayer()
     {
-        agent.destination = player.position;
+        agent.SetDestination(player.position);
     }
 
     public void LockOn(bool fromCranks)
