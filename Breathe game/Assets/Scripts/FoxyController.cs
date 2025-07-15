@@ -30,6 +30,10 @@ public class FoxyController : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private FieldOfView fov;
 
+    [SerializeField] private AudioClip scream;
+    
+    public bool isChasing = false;
+
     void Start()
     {
         if (agent == null) agent = GetComponent<NavMeshAgent>();
@@ -48,7 +52,9 @@ public class FoxyController : MonoBehaviour
         }
         else
         {
-            ChasePlayer();
+            agent.SetDestination(player.position);
+            if (!isChasing)
+                ChasePlayer();
         }
     }
 
@@ -71,7 +77,11 @@ public class FoxyController : MonoBehaviour
 
     void ChasePlayer()
     {
-        agent.SetDestination(player.position);
+        isChasing = true;
+        
+        StartCoroutine(PlayScream());
+        agent.speed = 17.5f;
+        animator.SetBool("isChasing", true);
     }
 
     public void LockOn(bool fromCranks)
@@ -86,11 +96,24 @@ public class FoxyController : MonoBehaviour
         else
         {
             canEnterSafeRoom = false; // Player can still hide
-            agent.speed = 17.5f;
-            animator.SetBool("isChasing", true);
+            
+            
         }
 
         Debug.Log($"Foxy is locked on! Cranks? {lockedFromCranks}");
+    }
+
+    IEnumerator PlayScream()
+    {
+        AudioSource aS = this.gameObject.AddComponent<AudioSource>();
+        aS.spatialBlend = 1;
+        aS.dopplerLevel = 3;
+        aS.minDistance = 1;
+        aS.maxDistance = 30;
+        aS.rolloffMode = AudioRolloffMode.Linear;
+        aS.PlayOneShot(scream);
+        yield return new WaitForSeconds(5f);
+        Destroy(aS);
     }
 
     public void OnCranksLeftLoose()
