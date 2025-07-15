@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 12d1d579488863c49b0f33fcbba37a55
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Scripts/Core/HSCore.cs
+  uploadId: 648388

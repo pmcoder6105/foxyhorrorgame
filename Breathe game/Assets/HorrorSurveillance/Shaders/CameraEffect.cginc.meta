@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: eaa3c04b8684b604787671f385d65f47
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Shaders/CameraEffect.cginc
+  uploadId: 648388

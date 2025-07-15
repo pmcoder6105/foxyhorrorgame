@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 99738a42bdc44b04daed2329cf30c6a7
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/Materials/URP/WhiteURP.mat
+  uploadId: 648388

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d00e0392d06d7cd4ca42528fcc220627
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/HSCorePrefabs.asset
+  uploadId: 648388

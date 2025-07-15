@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: f0b8b876b60c5e84fbc8f0c815e58717
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Scripts/UI/UIMainMenu.cs
+  uploadId: 648388

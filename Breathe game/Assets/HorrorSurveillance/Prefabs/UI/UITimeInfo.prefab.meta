@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 0ec3a7d1e04b5ff4f80e3598a165c069
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Prefabs/UI/UITimeInfo.prefab
+  uploadId: 648388

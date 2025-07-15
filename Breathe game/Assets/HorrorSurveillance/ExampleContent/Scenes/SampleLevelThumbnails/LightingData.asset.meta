@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0c312213c58cf4c42bd35fbd5ae664d0
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 112000000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/Scenes/SampleLevelThumbnails/LightingData.asset
+  uploadId: 648388

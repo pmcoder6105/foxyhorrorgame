@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 8694edead87f8cd429af6e9bd600c0de
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/Whiteboxing/TV.prefab
+  uploadId: 648388

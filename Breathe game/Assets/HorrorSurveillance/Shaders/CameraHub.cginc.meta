@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ae91b3b8aaf2fb2479489f5add8d53ca
+ShaderIncludeImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Shaders/CameraHub.cginc
+  uploadId: 648388

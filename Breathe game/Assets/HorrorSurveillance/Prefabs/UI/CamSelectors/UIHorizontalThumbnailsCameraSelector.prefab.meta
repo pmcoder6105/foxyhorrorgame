@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d41d306f89e46534e9ab8d65d55c1eae
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Prefabs/UI/CamSelectors/UIHorizontalThumbnailsCameraSelector.prefab
+  uploadId: 648388

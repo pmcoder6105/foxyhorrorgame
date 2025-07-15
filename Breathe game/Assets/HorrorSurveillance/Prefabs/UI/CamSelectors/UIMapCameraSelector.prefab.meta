@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2f2439119409ff14282565f590c05342
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Prefabs/UI/CamSelectors/UIMapCameraSelector.prefab
+  uploadId: 648388

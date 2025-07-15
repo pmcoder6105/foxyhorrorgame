@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 66277e1b2db053541908682ec2b64aa6
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/Scenes/SampleLevel3DGridSelectorURP.unity
+  uploadId: 648388

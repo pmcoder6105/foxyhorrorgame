@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f541792b98c693e48a76b064da990c3c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Rendering/HS Custom Universal Renderer Data.asset
+  uploadId: 648388

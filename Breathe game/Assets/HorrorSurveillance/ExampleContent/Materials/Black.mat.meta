@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4d5ff5dbce86e714fb1ff7d02d0da913
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/Materials/Black.mat
+  uploadId: 648388

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 7fe5fada6b1edbc4eac36e5ebda4ebcc
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/Materials/Hub_Desaturated.mat
+  uploadId: 648388

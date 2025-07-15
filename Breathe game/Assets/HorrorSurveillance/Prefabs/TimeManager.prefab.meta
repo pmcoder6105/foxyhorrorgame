@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 0ee35472a00768549b19e0b4a8ac9b52
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Prefabs/TimeManager.prefab
+  uploadId: 648388

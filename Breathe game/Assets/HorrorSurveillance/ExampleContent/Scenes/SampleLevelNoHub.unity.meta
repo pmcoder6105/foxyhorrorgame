@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a1c20d311a88d584495e63923508b3e8
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/Scenes/SampleLevelNoHub.unity
+  uploadId: 648388

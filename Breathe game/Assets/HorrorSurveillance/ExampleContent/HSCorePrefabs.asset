@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20dc70d25b900742be5ddf5ff353679, type: 3}
+  m_Name: HSCorePrefabs
+  m_EditorClassIdentifier: 
+  m_Prototype: {fileID: 0}
+  m_CameraInfo: {fileID: 6079504267767438365, guid: 0ea9ef5b6d3bbe647a858e5397f62557, type: 3}
+  m_TimeInfo: {fileID: 739395192671542246, guid: 0ec3a7d1e04b5ff4f80e3598a165c069, type: 3}

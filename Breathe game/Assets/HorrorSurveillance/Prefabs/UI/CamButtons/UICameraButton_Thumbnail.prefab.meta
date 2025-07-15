@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4cfdaede1a6d4b34ebea20e5dc515069
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Prefabs/UI/CamButtons/UICameraButton_Thumbnail.prefab
+  uploadId: 648388

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 6301d2c1d363ef442aeb1de10a8dcb92
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/Materials/URP/RedURP.mat
+  uploadId: 648388

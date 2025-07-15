@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4fa361e5ad6596845a10745309e84632
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/ExampleContent/Materials/URP/HubURP_NightVision.mat
+  uploadId: 648388

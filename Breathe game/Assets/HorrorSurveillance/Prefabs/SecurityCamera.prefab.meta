@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1fde60e14ea584141a1c6d4aa5e97939
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 274903
+  packageName: 'Horror Surveillance : Security Camera System'
+  packageVersion: 1.0
+  assetPath: Assets/HorrorSurveillance/Prefabs/SecurityCamera.prefab
+  uploadId: 648388
