@@ -16,6 +16,7 @@ namespace HorrorSurveillance
         public UnityEvent OnDeactivate;
 
         private float m_Seed;
+        [SerializeField] private AudioClip nightVisionToggle;
 
         public RenderTexture RenderTexture {
             get;
@@ -50,6 +51,7 @@ namespace HorrorSurveillance
         {
             m_Camera.targetTexture = RenderTexture;
             OnActivate?.Invoke();
+            GetComponent<AudioSource>().PlayOneShot(nightVisionToggle);
         }
 
         public void Deactivate()

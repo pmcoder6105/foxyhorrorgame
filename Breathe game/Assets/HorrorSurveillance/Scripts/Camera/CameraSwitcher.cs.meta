@@ -1,14 +1,5 @@
 fileFormatVersion: 2
 guid: 26fd9cde37fb02a4eaaca7da3937cba7
-MonoImporter:
-  externalObjects: {}
-  serializedVersion: 2
-  defaultReferences: []
-  executionOrder: 0
-  icon: {instanceID: 0}
-  userData: 
-  assetBundleName: 
-  assetBundleVariant: 
 AssetOrigin:
   serializedVersion: 1
   productId: 274903
@@ -16,3 +7,16 @@ AssetOrigin:
   packageVersion: 1.0
   assetPath: Assets/HorrorSurveillance/Scripts/Camera/CameraSwitcher.cs
   uploadId: 648388
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_CameraRTViewer: {instanceID: 0}
+  - HubCamera: {instanceID: 0}
+  - DefaultCamera: {instanceID: 0}
+  - nightVisionToggle: {fileID: 8300000, guid: 486d084a3f601465397a2bbd16ea4354, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

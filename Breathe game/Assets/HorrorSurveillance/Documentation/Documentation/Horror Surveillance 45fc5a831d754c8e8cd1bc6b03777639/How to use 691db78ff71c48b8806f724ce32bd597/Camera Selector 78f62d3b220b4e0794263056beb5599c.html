@@ -1,0 +1,687 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Camera Selector</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+    margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(55, 53, 47, 1);
+}
+.highlight-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.highlight-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.highlight-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.block-color-gray_background {
+	background: rgba(241, 241, 239, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(244, 240, 247, 0.8);
+}
+.block-color-pink_background {
+	background: rgba(249, 238, 243, 0.8);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-uiBlue { background-color: rgba(35, 131, 226, .07); }
+.select-value-color-pink { background-color: rgba(245, 224, 233, 1); }
+.select-value-color-purple { background-color: rgba(232, 222, 238, 1); }
+.select-value-color-green { background-color: rgba(219, 237, 219, 1); }
+.select-value-color-gray { background-color: rgba(227, 226, 224, 1); }
+.select-value-color-translucentGray { background-color: rgba(255, 255, 255, 0.0375); }
+.select-value-color-orange { background-color: rgba(250, 222, 201, 1); }
+.select-value-color-brown { background-color: rgba(238, 224, 218, 1); }
+.select-value-color-red { background-color: rgba(255, 226, 221, 1); }
+.select-value-color-yellow { background-color: rgba(253, 236, 200, 1); }
+.select-value-color-blue { background-color: rgba(211, 229, 239, 1); }
+.select-value-color-pageGlass { background-color: undefined; }
+.select-value-color-washGlass { background-color: undefined; }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="78f62d3b-220b-4e07-9426-3056beb5599c" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="https://www.notion.so/icons/grid-wide_gray.svg"/></div><h1 class="page-title">Camera Selector</h1><p class="page-description"></p></header><div class="page-body"><p id="bdcafcf4-7610-4af2-b9ca-a702a4f72db0" class="">Camera Selector</p><p id="917934e5-b159-45bc-859a-7e15ffb82eff" class="">
+</p><h1 id="a7dbdb7c-3eed-4d35-9f22-bc795e653bd0" class="">CameraSwitcher</h1><p id="59ecd96a-d05a-4440-ba8a-2c9a994655c9" class="">In the default scene, there is a object called CameraSwitcher, located at the root level. This is the component that enables/disables the selected camera.</p><p id="2a22e6e8-148a-4980-b1d6-8865f51f3bed" class="">CameraSwitcher should reference all the securitu cameras in the scene.</p><p id="c4004079-a162-431c-a643-36675f5d8da0" class="">CameraSwitcher also references a Hub camera, which is the place where the player looks at when not using a camera. Think of this as the security office in FNAF.</p><p id="1e5261bf-41ec-49c1-8400-4192471c780d" class="">The Hub camera is optional. Check the scene SampleLevelNoHub to see an example without a Hub.</p><p id="f886ac37-1ab0-4bf8-b593-453237bf8d58" class="">A default camera can also be assigned, which will be the camera activated at the start instead of the Hub. This is required if a Hub camera is not provided.</p><h1 id="9248ff82-5d2a-4879-b076-40433ff7a336" class="">CameraSelector</h1><p id="cca00013-1fd4-4064-874b-ca3b130f7e0e" class="">The UI that allows the user to select a camera is what is called a camera selector.</p><p id="98c8d8a9-888f-41f3-a018-52af2879f76f" class="">There are multiple examples of selectors in <strong>HorrorSurveillance/Prefabs/UI/CamSelectors</strong><div class="indented"><ul id="81be58d6-4b69-479c-a063-9e3d28587355" class="bulleted-list"><li style="list-style-type:disc">Horizontal</li></ul><ul id="30eaa18a-90da-42f7-8044-0822da3515b7" class="bulleted-list"><li style="list-style-type:disc">Vertical</li></ul><ul id="ab0801fa-0847-470f-ad33-5f44bdab0a9a" class="bulleted-list"><li style="list-style-type:disc">Map</li></ul><ul id="c82fd834-d276-4230-bb76-f1c69b4cda13" class="bulleted-list"><li style="list-style-type:disc">3D Selector</li></ul></div></p><p id="51b29d9f-24df-4da1-90e0-2aa284ee438d" class="">To use a cam selector, just assign the cam selector on the CameraSelectors list of the CameraSwitcher</p><figure id="ff66e6ac-14bb-4ee0-ac64-4d62449518af" class="image"><a href="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled.png"><img style="width:639px" src="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled.png"/></a></figure><p id="ae26c0ea-afc9-4b92-a1fe-1bc2c5b9fe74" class="">
+</p><h2 id="c1c5a975-e692-467b-973b-00ec651a1bb3" class="">Using camera thumbnails</h2><p id="c445b451-a053-4908-b8a7-806d4b92cb7b" class="">Each type of selector can use a different button, assigned on the CamSelector component. There are many premade options in <strong>HorrorSurveillance/Prefabs/UI/CamButtons</strong></p><figure id="2b27d91c-72d2-4f3f-ade4-98682e32c1e7" class="image"><a href="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%201.png"><img style="width:640px" src="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%201.png"/></a></figure><p id="2746b332-63ae-40fd-a2d5-d4ebaa54200c" class="">One of these camera buttons are identified as “_Thumbnails”, which means the button itself will contain the render of the camera.</p><p id="7c4432b0-b3c4-46d8-ba59-c41fd889ff70" class="">For example, you can use UIVerticalCameraSelector with UICameraButton_ThumbnailAndName.</p><figure id="3067c92e-4009-44b1-ada1-a0534209bc10" class="image"><a href="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%202.png"><img style="width:247px" src="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%202.png"/></a></figure><p id="d6cb4f25-6b3e-4e96-a35d-3e77f6cb257d" class="">
+</p><p id="460245d6-3323-46a0-8486-f593cd0a0785" class="">In order to see these thumbnails, the option “UseRenderTexture” has to be enabled on all the SecurityCameras.</p><h2 id="e5cf9cb4-df7f-4e4e-85e4-533b638b32d8" class="">Using map selector</h2><p id="a834dd39-62ce-497b-9885-b6d740db5674" class="">There is a special type of camera selector which is the map. As opossed to the other selectors, the buttons will not be created automatically. This is because the buttons have to be placed correctly on the map.</p><figure id="42c95e8e-b75d-4daf-bb0e-e01df0fd0ea8" class="image"><a href="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%203.png"><img style="width:435px" src="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%203.png"/></a></figure><p id="dffc0d71-9b0d-4b42-8ef4-5f9944a65fb3" class="">In order to use your own selector map, create your prefab variant of <strong>Prefabs/UI/CamSelectors/UIMapCameraSelector</strong> and place it under your CameraSwitcher.</p><p id="d142c8aa-2fcb-4444-8a25-a48203234dfe" class="">
+</p><p id="8f0aa346-adcd-48c0-b845-53031cabc863" class="">Replace the map layout on the MapImage object.</p><p id="8fa928ce-7253-4d1c-b689-86b929229a0e" class="">Move, duplicate or delete any UICameraButton_Map as needed inside the new prefab to match the positioning of your cameras in your level.</p><figure id="b0083227-cb1d-4fac-b4a0-f3fe9e90502a" class="image"><a href="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%204.png"><img style="width:593px" src="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%204.png"/></a></figure><p id="09b95090-2758-44ef-a9cd-1363cdfe787b" class="">
+</p><p id="576fead7-13c9-457f-9191-ff427cd7bdfe" class="">At the top level. Add your buttons to the UIMapCamSelector</p><figure id="511844ce-63f3-421a-9410-9d2e3796e6c1" class="image"><a href="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%205.png"><img style="width:638px" src="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%205.png"/></a></figure><p id="35190325-c72c-4003-8d6b-d94ef3f46128" class="">
+</p><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="8d5ac030-191d-4001-82a2-6a06099600dc"><div style="font-size:1.5em"><span class="icon">⚠️</span></div><div style="width:100%">These buttons have to be on the same order of your cameras on the CameraSwitcher for them to match</div></figure><p id="b9f1dcd9-33fb-471a-89ef-088d59b32eba" class="">
+</p><h2 id="99e379d3-f9de-494a-ba5b-bd13ae042978" class="">Using 3D grid selector</h2><p id="b5abe3c6-1b9e-4bd6-b16b-8c60e8148dcf" class="">There is a special camera selector that can be used to select a camera from a 3D screen. This can be used with the existing CameraHub shader that can be used to display the camera thumbnails on a 3D screen.</p><p id="340a3977-4c70-402a-9005-ea4f9abeac31" class="">
+</p><p id="2e7e4f5b-9411-44a3-ba88-8095b2794f45" class="">To use this selector, simply instantiate the prefab <strong>Prefabs/UI/CamSelectors/UI3DGridCameraSelector</strong> in your scene and adjust it to cover the 3D screen.</p><figure id="7ebe1593-0cd8-460c-bfdf-a688263e556e" class="image"><a href="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%206.png"><img style="width:605px" src="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%206.png"/></a></figure><p id="a7262305-2e7a-4aca-9dde-8867cd843189" class="">
+</p><p id="7a764757-4505-45f5-9ca2-a9dc07d3e3df" class="">Set the GridSize on the UIGridLayoutCamSelector to ensure there are enough buttons for all the camera thumbnails. This has to match the layout (_Rows, _Columns) of the used CameraHub material.</p><figure id="1d33faac-9223-4d9d-b855-dfdca5333fb3" class="image"><a href="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%207.png"><img style="width:641px" src="Camera%20Selector%2078f62d3b220b4e0794263056beb5599c/Untitled%207.png"/></a></figure><p id="dc4e77e9-a7de-43f2-bc10-5045f33906ac" class="">
+</p><p id="d6aace96-2b6d-4b3f-b7b9-a1201a28e844" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

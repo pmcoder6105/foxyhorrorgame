@@ -21,12 +21,12 @@ namespace HorrorSurveillance
 
         private void Update()
         {
-            for(int i = 0; i < m_CameraSwitcher.Cameras.Length; ++i)
-            {
-                var rt = m_CameraSwitcher.Cameras[i].ThumbnailRenderTexture;
-                if (rt)
-                    Graphics.CopyTexture(rt, 0, m_TextureArray, i);
-            }   
+            //for(int i = 0; i < m_CameraSwitcher.Cameras.Length; ++i)
+            //{
+            //    var rt = m_CameraSwitcher.Cameras[i].ThumbnailRenderTexture;
+            //    if (rt)
+            //        Graphics.CopyTexture(rt, 0, m_TextureArray, i);
+            //}   
         }
     }
 }

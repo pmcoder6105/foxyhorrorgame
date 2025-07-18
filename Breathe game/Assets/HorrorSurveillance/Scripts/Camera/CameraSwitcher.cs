@@ -34,6 +34,8 @@ namespace HorrorSurveillance
         private SecurityCamera m_CurrentCamera;
         private CameraSelectedMessage m_CamSelectedMsg = new CameraSelectedMessage();
 
+        
+
         private void Awake()
         {
             m_AudioSource = GetComponent<AudioSource>();
@@ -114,6 +116,7 @@ namespace HorrorSurveillance
                 m_AudioSource.pitch = pitch;
                 m_AudioSource.PlayOneShot(clip);
             }
+            
         }
     }
 }
