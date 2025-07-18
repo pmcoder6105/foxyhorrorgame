@@ -1,4 +1,7 @@
+using TMPro;
 using UnityEngine;
+using EasyPeasyFirstPersonController;
+using UnityEngine.Rendering;
 
 public class CursorController : MonoBehaviour
 {
@@ -15,6 +18,12 @@ public class CursorController : MonoBehaviour
     public GameObject normalCursor; 
 
     private RaycastHit hitInfo;
+    [SerializeField] private TMP_Text interactiveText;
+
+    [SerializeField] private GameObject cameraItem;
+    [SerializeField] public GameObject currentCamera;
+    public bool showInteractText = true;
+    [SerializeField] private GameObject cursors;
     
     void Awake()
     {
@@ -40,6 +49,24 @@ public class CursorController : MonoBehaviour
             {
                 Debug.Log("Hit object: " + hitInfo.collider.name);
                 // Show prompt
+                //TMP_Text interactiveText = interactionPrompt.GetComponent<Transform>().GetChild(2).gameObject.GetComponent<TMP_Text>();
+                if (hitInfo.collider.name == "Personal Computer")
+                {
+                    interactiveText.text = "Cameras";
+                    if (Input.GetKeyDown(KeyCode.E) && currentCamera == null)
+                    {
+                        SetCameraLogic();
+                        //interactionPrompt.SetActive(false);
+                        //showInteractText = false;
+                        cursors.SetActive(false);
+                    }
+                } else if (hitInfo.collider.name == "PillsTube")
+                {
+                    interactiveText.text = "Amphetamine";
+                } else if (hitInfo.collider.name == "Crank")
+                {
+                    interactiveText.text = "Crank";
+                }
                 interactionPrompt.SetActive(true);
                 normalCursor.SetActive(false);
 
@@ -62,4 +89,13 @@ public class CursorController : MonoBehaviour
             normalCursor.SetActive(true);
         }
     }
+
+    public void SetCameraLogic()
+    {
+        GameObject obj = Instantiate(cameraItem);
+        GetComponent<FirstPersonController>().SetCursorVisibility(true);
+        currentCamera = obj;
+    }
+
+    
 }

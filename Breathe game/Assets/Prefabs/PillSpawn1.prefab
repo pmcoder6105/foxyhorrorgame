@@ -108,7 +108,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Name
-      value: PillsTube_Blue (1)
+      value: PillsTube
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Layer
@@ -227,7 +227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Name
-      value: PillsTube_Blue (2)
+      value: PillsTube
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Layer
@@ -346,7 +346,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Name
-      value: PillsTube_Blue (6)
+      value: PillsTube
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Layer
@@ -465,7 +465,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Name
-      value: PillsTube_Blue (4)
+      value: PillsTube
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Layer
@@ -584,7 +584,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Name
-      value: PillsTube_Blue (3)
+      value: PillsTube
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Layer
@@ -703,7 +703,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Name
-      value: PillsTube_Blue (5)
+      value: PillsTube
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Layer
@@ -822,7 +822,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Name
-      value: PillsTube_Blue
+      value: PillsTube
       objectReference: {fileID: 0}
     - target: {fileID: 9018083828553603102, guid: 0048aa371190684478e421570bc2672b, type: 3}
       propertyPath: m_Layer

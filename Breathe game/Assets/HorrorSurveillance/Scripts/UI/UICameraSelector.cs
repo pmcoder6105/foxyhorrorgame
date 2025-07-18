@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 namespace HorrorSurveillance
 {
+    
     public class UICameraSelector : MonoBehaviour
     {
         public Button ReturnToHubButton;

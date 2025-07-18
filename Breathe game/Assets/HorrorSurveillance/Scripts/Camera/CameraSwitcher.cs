@@ -57,6 +57,8 @@ namespace HorrorSurveillance
                 GoToCamera(DefaultCamera);
             else
                 ReturnToHub(); // Call this to initialize if something requires it
+            
+            
         }
 
         public void ReturnToHub()
@@ -88,10 +90,14 @@ namespace HorrorSurveillance
         public void GoToCamera(int index)
         {
             GoToCamera(Cameras[index]);
+            
+            
         }
 
         public void GoToCamera(SecurityCamera camera)
         {
+            
+            
             if (m_CurrentCamera)
                 m_CurrentCamera.Deactivate();
 
