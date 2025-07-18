@@ -67,6 +67,7 @@ public class CursorController : MonoBehaviour
                 {
                     interactiveText.text = "Crank";
                 }
+
                 interactionPrompt.SetActive(true);
                 normalCursor.SetActive(false);
 
