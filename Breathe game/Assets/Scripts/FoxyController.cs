@@ -82,25 +82,26 @@ public class FoxyController : MonoBehaviour
         StartCoroutine(PlayScream());
         agent.speed = 17.5f;
         animator.SetBool("isChasing", true);
+        
+        if (agent.pathStatus == NavMeshPathStatus.PathPartial || agent.pathStatus == NavMeshPathStatus.PathInvalid)
+        {
+            Debug.Log("Player is no longer accessible — stopping chase.");
+            StopChase();
+        }
+    }
+
+    public void StopChase()
+    {
+        agent.speed = 3.5f;
+        animator.SetBool("isChasing", false);
+        isChasing = false;
+        isLockedOn = false;
     }
 
     public void LockOn(bool fromCranks)
     {
         isLockedOn = true;
         lockedFromCranks = fromCranks;
-
-        if (fromCranks)
-        {
-            canEnterSafeRoom = true;  // Crank override: safe room useless
-        }
-        else
-        {
-            canEnterSafeRoom = false; // Player can still hide
-            
-            
-        }
-
-        Debug.Log($"Foxy is locked on! Cranks? {lockedFromCranks}");
     }
 
     IEnumerator PlayScream()
