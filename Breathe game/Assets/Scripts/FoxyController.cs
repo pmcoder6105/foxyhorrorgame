@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using EasyPeasyFirstPersonController;
 
 public class FoxyController : MonoBehaviour
 {
@@ -33,6 +35,8 @@ public class FoxyController : MonoBehaviour
     [SerializeField] private AudioClip scream;
     
     public bool isChasing = false;
+    [SerializeField] private GameObject jumpscareObject;
+    [SerializeField] private CanvasGroup glitchVFX;
 
     void Start()
     {
@@ -133,5 +137,31 @@ public class FoxyController : MonoBehaviour
         }
     }
 
-    
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            Jumpscare();
+        }
+    }
+
+    public void Jumpscare()
+    {
+        jumpscareObject.SetActive(true);
+        player.gameObject.GetComponent<FirstPersonController>().SetCursorVisibility(true);
+        Destroy(player.GetComponent<CursorController>().currentCamera);
+        Destroy(player.GetComponent<CursorController>().cursors);
+        jumpscareObject.SetActive(true);
+        Destroy(player.gameObject);
+
+        StartCoroutine(nameof(GlitchTrigger));
+    }
+
+    public IEnumerator GlitchTrigger()
+    {
+        yield return new WaitForSeconds(1f);
+        
+        glitchVFX.gameObject.SetActive(true);
+        
+    }
 }

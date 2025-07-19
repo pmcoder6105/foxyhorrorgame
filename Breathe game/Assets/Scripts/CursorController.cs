@@ -23,7 +23,7 @@ public class CursorController : MonoBehaviour
     [SerializeField] private GameObject cameraItem;
     [SerializeField] public GameObject currentCamera;
     public bool showInteractText = true;
-    [SerializeField] private GameObject cursors;
+    [SerializeField] public GameObject cursors;
     
     void Awake()
     {
