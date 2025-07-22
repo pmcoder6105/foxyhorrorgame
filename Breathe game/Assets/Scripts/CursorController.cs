@@ -24,6 +24,8 @@ public class CursorController : MonoBehaviour
     [SerializeField] public GameObject currentCamera;
     public bool showInteractText = true;
     [SerializeField] public GameObject cursors;
+    private bool isCranking = false;
+    CrankController currentCrank;
     
     void Awake()
     {
@@ -63,23 +65,38 @@ public class CursorController : MonoBehaviour
                 } else if (hitInfo.collider.name == "PillsTube")
                 {
                     interactiveText.text = "Amphetamine";
-                } else if (hitInfo.collider.name == "Crank")
+                } 
+                else if (hitInfo.collider.name.Contains("Crank"))
                 {
+                    if (Input.GetKeyDown(KeyCode.E))
+                    {
+                        hitInfo.collider.GetComponent<CrankController>().StartRewind();
+                        isCranking = true;
+                        currentCrank = hitInfo.collider.GetComponent<CrankController>();
+                    } else if (Input.GetKeyUp(KeyCode.E))
+                    {
+                        hitInfo.collider.GetComponent<CrankController>().StopRewind();
+                        isCranking = false;
+                        currentCrank = null;
+                    }
                     interactiveText.text = "Crank";
+                    
                 }
+                
 
                 interactionPrompt.SetActive(true);
                 normalCursor.SetActive(false);
 
-                // Example input check for interacting
-                if (Input.GetKeyDown(KeyCode.E))
-                {
-                    Debug.Log($"Interacted with: {hitInfo.collider.gameObject.name}");
-                    // Call your custom interaction logic here
-                    // Example: hitInfo.collider.gameObject.SendMessage("YourMethodName");
-                }
-
                 return;
+            }
+            else
+            {
+                //if (isCranking)
+                //{
+                //    isCranking = false;
+                //    currentCrank.StopRewind();
+                //    currentCrank = null;
+                //}
             }
         }
 
@@ -88,6 +105,12 @@ public class CursorController : MonoBehaviour
         {
             interactionPrompt.SetActive(false);
             normalCursor.SetActive(true);
+            if (isCranking)
+            {
+                isCranking = false;
+                currentCrank.StopRewind();
+                currentCrank = null;
+            }
         }
     }
 
@@ -97,6 +120,4 @@ public class CursorController : MonoBehaviour
         GetComponent<FirstPersonController>().SetCursorVisibility(true);
         currentCamera = obj;
     }
-
-    
 }
