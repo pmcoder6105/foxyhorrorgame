@@ -56,7 +56,11 @@ public class FoxyController : MonoBehaviour
         }
         else
         {
-            agent.SetDestination(player.position);
+            if (player != null)
+            {
+                agent.SetDestination(player.position);
+            }
+            
             if (!isChasing)
                 ChasePlayer();
         }
@@ -151,7 +155,7 @@ public class FoxyController : MonoBehaviour
         player.gameObject.GetComponent<FirstPersonController>().SetCursorVisibility(true);
         Destroy(player.GetComponent<CursorController>().currentCamera);
         Destroy(player.GetComponent<CursorController>().cursors);
-        jumpscareObject.SetActive(true);
+        //jumpscareObject.SetActive(true);
         Destroy(player.gameObject);
 
         StartCoroutine(nameof(GlitchTrigger));

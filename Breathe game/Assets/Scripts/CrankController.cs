@@ -24,6 +24,9 @@ public class CrankController : MonoBehaviour
     
     private float rewindCooldown = 1f; // Cooldown in seconds
     private float lastRewindTime = -Mathf.Infinity;
+
+    [SerializeField] private GameObject lowPowerMode;
+    bool isLowPowerMode = false;
     
     void Start()
     {
@@ -35,6 +38,12 @@ public class CrankController : MonoBehaviour
         fillAmount = Mathf.Clamp01(fillAmount);
         crankFill.fillAmount = fillAmount;
         UpdateSteamEffects();
+
+        if (fillAmount <= 0.05 && isLowPowerMode == false)
+        {
+            lowPowerMode.SetActive(true);
+            isLowPowerMode = true;
+        }
     }
 
     private IEnumerator PassiveDecay()

@@ -9355,6 +9355,107 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7962360748240245896, guid: 5c01110bf4bb9754baf4c2a9d85de11f, type: 3}
   m_PrefabInstance: {fileID: 127660446}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &128400132
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 508867995221317067, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_Name
+      value: LowPowerMode
+      objectReference: {fileID: 0}
+    - target: {fileID: 508867995221317067, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: foxyAI
+      value: 
+      objectReference: {fileID: 939919708}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: foxySource
+      value: 
+      objectReference: {fileID: 414019350}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: foxyVisuals
+      value: 
+      objectReference: {fileID: 273710119}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: ambienceDepth
+      value: 
+      objectReference: {fileID: 1083160921}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: cranks.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: foxyVisualsCollider
+      value: 
+      objectReference: {fileID: 939919705}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: 'cranks.Array.data[0]'
+      value: 
+      objectReference: {fileID: 211402438}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: 'cranks.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1864401573}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: 'cranks.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1912030167}
+    - target: {fileID: 1404993834118047436, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: 'cranks.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1227850005}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758110561833359425, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
 --- !u!1001 &130654934
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14919,12 +15020,13 @@ MonoBehaviour:
   fillAmount: 1
   rewindAmount: 0.1
   rewindInterval: 1
-  passiveDecayRate: 0.01
+  passiveDecayRate: 0.1
   steam1: {fileID: 74912254}
   steam2: {fileID: 1050688098}
   steam3: {fileID: 272984986}
   crankFill: {fileID: 35609651}
   crankSFX: {fileID: 8300000, guid: 1cf40e6485811404fa50106942137340, type: 3}
+  lowPowerMode: {fileID: 1204280910}
 --- !u!82 &211402442
 AudioSource:
   m_ObjectHideFlags: 0
@@ -86153,6 +86255,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7962360748240245896, guid: 5c01110bf4bb9754baf4c2a9d85de11f, type: 3}
   m_PrefabInstance: {fileID: 1202531045}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1204280910 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 508867995221317067, guid: 3c0c39460d32248c8a36a19b252b2aa3, type: 3}
+  m_PrefabInstance: {fileID: 128400132}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1205066171
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88005,6 +88112,7 @@ MonoBehaviour:
   steam3: {fileID: 1169092800}
   crankFill: {fileID: 2067184519}
   crankSFX: {fileID: 8300000, guid: 1cf40e6485811404fa50106942137340, type: 3}
+  lowPowerMode: {fileID: 1204280910}
 --- !u!65 &1227850009
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -131229,6 +131337,7 @@ MonoBehaviour:
   steam3: {fileID: 1971176647}
   crankFill: {fileID: 599471555}
   crankSFX: {fileID: 8300000, guid: 1cf40e6485811404fa50106942137340, type: 3}
+  lowPowerMode: {fileID: 1204280910}
 --- !u!65 &1864401576
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -134370,6 +134479,7 @@ MonoBehaviour:
   steam3: {fileID: 1023837815}
   crankFill: {fileID: 2026593961}
   crankSFX: {fileID: 8300000, guid: 1cf40e6485811404fa50106942137340, type: 3}
+  lowPowerMode: {fileID: 1204280910}
 --- !u!65 &1912030171
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -153435,4 +153545,5 @@ SceneRoots:
   - {fileID: 1710282249}
   - {fileID: 230215914}
   - {fileID: 1083160922}
+  - {fileID: 128400132}
   - {fileID: 222740037}
