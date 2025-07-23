@@ -44,7 +44,8 @@ public class CursorController : MonoBehaviour
 
         if (Physics.Raycast(ray, out hitInfo, interactDistance, interactableLayer))
         {
-            
+            interactionPrompt.SetActive(true);
+            normalCursor.SetActive(false);
             
             // Does the hit object have the Interactable tag?
             if (hitInfo.collider.CompareTag("Interactable"))
@@ -84,8 +85,7 @@ public class CursorController : MonoBehaviour
                 }
                 
 
-                interactionPrompt.SetActive(true);
-                normalCursor.SetActive(false);
+                
 
                 return;
             }
