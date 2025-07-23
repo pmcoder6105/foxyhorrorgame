@@ -22,6 +22,9 @@ public class CrankController : MonoBehaviour
     [SerializeField] private Image crankFill;
     [SerializeField] private AudioClip crankSFX;
     
+    private float rewindCooldown = 1f; // Cooldown in seconds
+    private float lastRewindTime = -Mathf.Infinity;
+    
     void Start()
     {
         StartCoroutine(PassiveDecay());
@@ -50,6 +53,10 @@ public class CrankController : MonoBehaviour
 
     public void StartRewind()
     {
+        if (Time.time - lastRewindTime < rewindCooldown) return;
+
+        lastRewindTime = Time.time;
+        
         if (rewindRoutine == null)
         {
             rewindRoutine = StartCoroutine(RewindCrank());
