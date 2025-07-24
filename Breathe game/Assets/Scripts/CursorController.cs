@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using System.Collections;
 using EasyPeasyFirstPersonController;
 using UnityEngine.Rendering;
 
@@ -26,6 +27,8 @@ public class CursorController : MonoBehaviour
     [SerializeField] public GameObject cursors;
     private bool isCranking = false;
     CrankController currentCrank;
+
+    [SerializeField] private AudioClip pillsSFX;
     
     void Awake()
     {
@@ -66,6 +69,14 @@ public class CursorController : MonoBehaviour
                 } else if (hitInfo.collider.name == "PillsTube")
                 {
                     interactiveText.text = "Amphetamine";
+                    if (Input.GetKeyDown(KeyCode.E))
+                    {
+                        Destroy(hitInfo.collider.gameObject);
+                        GetComponent<FirstPersonController>().walkSpeed = 5;
+                        GetComponent<FirstPersonController>().sprintSpeed = 7;
+                        GetComponent<AudioSource>().PlayOneShot(pillsSFX);
+                        StartCoroutine(nameof(ResetSpeed));
+                    }
                 } 
                 else if (hitInfo.collider.name.Contains("Crank"))
                 {
@@ -119,5 +130,12 @@ public class CursorController : MonoBehaviour
         GameObject obj = Instantiate(cameraItem);
         GetComponent<FirstPersonController>().SetCursorVisibility(true);
         currentCamera = obj;
+    }
+
+    private IEnumerator ResetSpeed()
+    {
+        yield return new WaitForSeconds(10f);
+        GetComponent<FirstPersonController>().walkSpeed = 3;
+        gameObject.GetComponent<FirstPersonController>().sprintSpeed = 5;
     }
 }
