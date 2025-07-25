@@ -18,12 +18,9 @@ public class FoxyController : MonoBehaviour
     [Header("State")]
     public int currentPatrolIndex = 0;
     public bool isLockedOn = false;
-    public bool lockedFromCranks = false;
+    //public bool lockedFromCranks = false;
     public bool playerInsideCone = false;
     public bool playerInsideProximity = false;
-
-    [Header("Safe Room")]
-    public bool canEnterSafeRoom = false;
 
     // Hook for camera shake/effects
     //public PlayerEffectsManager playerEffects;
@@ -33,6 +30,7 @@ public class FoxyController : MonoBehaviour
     [SerializeField] private FieldOfView fov;
 
     [SerializeField] private AudioClip scream;
+    
     
     public bool isChasing = false;
     [SerializeField] private GameObject jumpscareObject;
@@ -51,7 +49,7 @@ public class FoxyController : MonoBehaviour
             Patrol();
             if (playerInsideProximity && fov.canSeePlayer)
             {
-                LockOn(false);
+                LockOn();
             }
         }
         else
@@ -59,6 +57,12 @@ public class FoxyController : MonoBehaviour
             if (player != null)
             {
                 agent.SetDestination(player.position);
+            }
+            
+            if (agent.pathStatus == NavMeshPathStatus.PathPartial || agent.pathStatus == NavMeshPathStatus.PathInvalid)
+            {
+                Debug.Log("Player is no longer accessible — stopping chase.");
+                StopChase();
             }
             
             if (!isChasing)
@@ -91,11 +95,7 @@ public class FoxyController : MonoBehaviour
         agent.speed = 17.5f;
         animator.SetBool("isChasing", true);
         
-        if (agent.pathStatus == NavMeshPathStatus.PathPartial || agent.pathStatus == NavMeshPathStatus.PathInvalid)
-        {
-            Debug.Log("Player is no longer accessible — stopping chase.");
-            StopChase();
-        }
+        
     }
 
     public void StopChase()
@@ -104,12 +104,12 @@ public class FoxyController : MonoBehaviour
         animator.SetBool("isChasing", false);
         isChasing = false;
         isLockedOn = false;
+        PlayerEnteredSafeRoom();
     }
 
-    public void LockOn(bool fromCranks)
+    public void LockOn()
     {
         isLockedOn = true;
-        lockedFromCranks = fromCranks;
     }
 
     IEnumerator PlayScream()
@@ -128,12 +128,12 @@ public class FoxyController : MonoBehaviour
     public void OnCranksLeftLoose()
     {
         Debug.Log("Cranks left loose! Foxy overrides safe room.");
-        LockOn(fromCranks: true);
+        LockOn();
     }
 
     public void PlayerEnteredSafeRoom()
     {
-        if (!lockedFromCranks && isLockedOn)
+        if (isLockedOn)
         {
             Debug.Log("Player reached safe room in time. Foxy gives up.");
             isLockedOn = false;
@@ -143,7 +143,7 @@ public class FoxyController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.name == "ControlRoomDoor")
         {
             Jumpscare();
         }
