@@ -29,6 +29,8 @@ public class CursorController : MonoBehaviour
     CrankController currentCrank;
 
     [SerializeField] private AudioClip pillsSFX;
+    [SerializeField] private GameObject infoPanel;
+    [SerializeField] private AudioClip paperRustle;
     
     void Awake()
     {
@@ -94,7 +96,18 @@ public class CursorController : MonoBehaviour
                     interactiveText.text = "Crank";
                     
                 }
-                
+                else if (hitInfo.collider.name == "InfoPanel")
+                {
+                    interactiveText.text = "Info";
+                    if (Input.GetKeyDown(KeyCode.E))
+                    {
+                        Destroy(hitInfo.collider.gameObject);
+                        //Show info panel
+                        infoPanel.SetActive(true);
+                        GetComponent<AudioSource>().PlayOneShot(paperRustle);
+                        GetComponent<FirstPersonController>().SetCursorVisibility(true);
+                    }
+                }
 
                 
 
