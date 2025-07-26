@@ -28,9 +28,8 @@ You took a late-night shift for some easy money - just monitor the cameras, keep
 
 - 👁️ Monitor security cameras to track movement.
 - 🕰️ Complete nightly tasks under pressure.
-- 🧠 Solve puzzles and uncover hidden lore.
 - 🐺 A terrifying AI-driven enemy that adapts to your actions.
-- 💡 Use limited tools like a lighter or crank to stay alive.
+- 💡 Use limited tools to stay alive
 
 ---
 
