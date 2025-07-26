@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/status-in%20development-yellow" />
   <img src="https://img.shields.io/badge/genre-horror-blue" />
-  <img src="https://img.shields.io/badge/platform-PC%20%7C%20Mac%20%7C%20Web-green" />
+  <img src="https://img.shields.io/badge/platform-PC%20%7C%20Mac%20%7C" />
 </p>
 
 ---
