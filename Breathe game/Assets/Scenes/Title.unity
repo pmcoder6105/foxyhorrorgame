@@ -1016,6 +1016,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   saveData: {fileID: 2000959516}
   sceneFader: {fileID: 581266985}
+  requiredHoldTime: 5
+  deleteText: {fileID: 1465479902}
 --- !u!4 &392832563
 Transform:
   m_ObjectHideFlags: 0
@@ -3911,8 +3913,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 285.8, y: 64}
-  m_SizeDelta: {x: 816.4091, y: 50}
+  m_AnchoredPosition: {x: 388.6407, y: 64}
+  m_SizeDelta: {x: 1163.24, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1465479902
 MonoBehaviour:
