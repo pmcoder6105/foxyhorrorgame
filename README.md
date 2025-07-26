@@ -39,7 +39,6 @@ You took a late-night shift for some easy money - just monitor the cameras, keep
 |----------------|---------------------|
 | Move           | WASD / Arrow Keys   |
 | Interact       | E                   |
-| View Cameras   | Tab / C             |
 | Use Tool       | Left Click          |
 | Pause          | Esc                 |
 
