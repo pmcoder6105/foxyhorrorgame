@@ -27,7 +27,7 @@ public class GameSceneManager : MonoBehaviour
         }
         else
         {
-            sceneFader.LoadScene(0);
+            sceneFader.LoadScene(scene);
             //SceneManager.LoadScene(scene);
         }
         
@@ -36,7 +36,7 @@ public class GameSceneManager : MonoBehaviour
 
     public void OverrideLoadScene(int scene)
     {
-        SceneManager.LoadScene(scene);
+        sceneFader.LoadScene(scene);
     }
 
     public void Quit()

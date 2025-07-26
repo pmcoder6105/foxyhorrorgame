@@ -34,7 +34,7 @@ public class SaveAndLoadNight : MonoBehaviour
         {
             foreach (GameObject crank in cranks)
             {
-                crank.GetComponent<CrankController>().passiveDecayRate += (LoadNightProgress()-1) * 0.005f;
+                crank.GetComponent<CrankController>().passiveDecayRate += (LoadNightProgress()-1) * 0.0025f;
             }
             GameObject.Find("FoxyAI").gameObject.GetComponent<FoxyController>().foxyWalkSpeed +=
                 (LoadNightProgress()-1) * 1f;
