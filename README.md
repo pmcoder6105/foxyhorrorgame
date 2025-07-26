@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://i.ibb.co/JwJMFmy6/FOXYHEARSYOUicon.png" width="200" alt="Game Logo" />
+  <img src="https://i.ibb.co/hT2wK9V/Itch-FOXYHEARSYOUIcon.png" width="200" alt="Game Logo" />
 </div>
 
 <h1 align="center">🎮 Your Game Title Here</h1>
