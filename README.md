@@ -18,7 +18,7 @@
 
 ## 🧠 About the Game
 
-You took a late-night shift for some easy money - just monitor the cameras, keep the cranks tight, and sit tight until morning. But something's off. A tightly-crafted FNAF-inspired horror experience featuring FOXY where every second matters. Stay sharp, don't waste time, and survive till 6AM.
+You took a late-night shift for some easy money - just monitor the cameras, keep the cranks tight, and sit tight until morning. But something's off. Stay sharp, don't waste time, and survive till 6AM. A tightly-crafted FNAF-inspired horror experience featuring FOXY where every second matters.
 
 > Built by a high school game developer & FNAF fanatic
 
@@ -45,20 +45,19 @@ You took a late-night shift for some easy money - just monitor the cameras, keep
 
 ---
 
-## 📸 Screenshots
-
-<p align="center">
-  <img src="path_to_screenshot1.png" width="400"/>
-  <img src="path_to_screenshot2.png" width="400"/>
-</p>
-
----
-
 ## 🚀 Getting Started
 
-Clone the repository and run the game:
+Head over to the game's itch.io page:
+Or Steam:
 
-```bash
-git clone https://github.com/yourusername/yourgame.git
-cd yourgame
-python main.py  # or follow your engine's instructions
+--
+
+## Final Notes
+
+FOXY HEARS YOU was built with Unity, and if you find any bugs or suggestions, please feel free to email pratyush.mahadevaiah@gmail.com. This project is **proprietary**. All rights reserved. Do NOT redistribute, reuse, or modify without explicit permission from the author.
+
+<p align="center">
+  <sub>Made with ❤️ by Pratyush Mahadevaiah</sub>
+</p>
+
+--
