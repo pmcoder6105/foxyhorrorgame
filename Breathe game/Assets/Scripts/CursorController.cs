@@ -36,6 +36,7 @@ public class CursorController : MonoBehaviour
     
     void Awake()
     {
+        GetComponent<FirstPersonController>().SetCursorVisibility(false);
         if (interactionPrompt != null)
             interactionPrompt.SetActive(false);
     }

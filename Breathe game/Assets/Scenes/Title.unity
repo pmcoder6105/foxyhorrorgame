@@ -3630,7 +3630,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1287546044
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3790,7 +3790,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 111
+  m_SortingOrder: 15
   m_TargetDisplay: 0
 --- !u!224 &1318449002
 RectTransform:
@@ -5254,6 +5254,7 @@ MonoBehaviour:
   - {fileID: 747402337}
   - {fileID: 663513082}
   - {fileID: 713219543}
+  cranks: []
 --- !u!4 &2000959517
 Transform:
   m_ObjectHideFlags: 0

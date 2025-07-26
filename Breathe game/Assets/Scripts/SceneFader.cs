@@ -46,12 +46,18 @@ public class SceneFader : MonoBehaviour
     public void Fade()
     {
         GameObject fadeObj = Instantiate(fadeInObject);
-        objectLayerIndex++;
+        objectLayerIndex+=10;
         Debug.Log(objectLayerIndex);
         fadeObj.GetComponent<Canvas>().sortingOrder = objectLayerIndex;
-        
-        
-        
+
+        //StartCoroutine(DestroyFade(fadeObj));
+
+    }
+
+    private IEnumerator DestroyFade(GameObject fadeObj)
+    {
+        yield return new WaitForSeconds(4f);
+        Destroy(fadeObj);
     }
 
     IEnumerator SwitchScenes(int index)
