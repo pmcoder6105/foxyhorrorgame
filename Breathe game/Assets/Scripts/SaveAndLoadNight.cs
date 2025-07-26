@@ -5,6 +5,7 @@ public class SaveAndLoadNight : MonoBehaviour
 {
 
     [SerializeField] private GameObject[] stars;
+    [SerializeField] private GameObject[] cranks;
     
     void Start()
     {
@@ -31,8 +32,12 @@ public class SaveAndLoadNight : MonoBehaviour
         }// title
         else if (SceneManager.GetActiveScene().buildIndex == 1)
         {
+            foreach (GameObject crank in cranks)
+            {
+                crank.GetComponent<CrankController>().passiveDecayRate += (LoadNightProgress()-1) * 0.005f;
+            }
             GameObject.Find("FoxyAI").gameObject.GetComponent<FoxyController>().foxyWalkSpeed +=
-                LoadNightProgress() * 1f;
+                (LoadNightProgress()-1) * 1f;
         }
     }
 
