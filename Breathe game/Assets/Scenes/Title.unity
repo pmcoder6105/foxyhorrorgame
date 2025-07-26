@@ -1770,7 +1770,7 @@ MonoBehaviour:
   fadeInObject: {fileID: 610810491024535817, guid: ccbab6c3430b44b678a3324fa33e761d, type: 3}
   creditsCanvas: {fileID: 1318448998}
   foxyBackground: {fileID: 1140521289}
-  gameFadeIn: {fileID: 0}
+  gameFadeIn: {fileID: 1287546043}
 --- !u!4 &581266986
 Transform:
   m_ObjectHideFlags: 0
@@ -3630,7 +3630,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1287546044
 RectTransform:
   m_ObjectHideFlags: 0

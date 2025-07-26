@@ -15845,7 +15845,7 @@ MonoBehaviour:
   fillAmount: 1
   rewindAmount: 0.1
   rewindInterval: 1
-  passiveDecayRate: 0.005
+  passiveDecayRate: 0.0025
   steam1: {fileID: 74912254}
   steam2: {fileID: 1050688098}
   steam3: {fileID: 272984986}
@@ -19147,7 +19147,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
       propertyPath: mouseSensitivity
-      value: 0.5
+      value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 9156347144040445546, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -34684,7 +34684,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.2915773, y: 0.2915773, z: 0.2915773}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1412952523}
   m_Father: {fileID: 641267429}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
@@ -61260,6 +61261,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   saveData: {fileID: 369325322}
   sceneFader: {fileID: 2106905463}
+  requiredHoldTime: 5
+  deleteText: {fileID: 0}
 --- !u!4 &805355704
 Transform:
   m_ObjectHideFlags: 0
@@ -92065,7 +92068,7 @@ MonoBehaviour:
   fillAmount: 1
   rewindAmount: 0.1
   rewindInterval: 1
-  passiveDecayRate: 0.005
+  passiveDecayRate: 0.0025
   steam1: {fileID: 2095374237}
   steam2: {fileID: 2073429568}
   steam3: {fileID: 1169092800}
@@ -103605,6 +103608,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7962360748240245896, guid: 5c01110bf4bb9754baf4c2a9d85de11f, type: 3}
   m_PrefabInstance: {fileID: 1411329184}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1412952522
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1412952523}
+  - component: {fileID: 1412952525}
+  - component: {fileID: 1412952524}
+  m_Layer: 5
+  m_Name: You
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1412952523
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412952522}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.47687784, y: 0.47687784, z: 0.47687784}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 441109948}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -83, y: -462}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1412952524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412952522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.4745098}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1412952525
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412952522}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1413018862
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -136651,7 +136729,7 @@ MonoBehaviour:
   fillAmount: 1
   rewindAmount: 0.1
   rewindInterval: 1
-  passiveDecayRate: 0.005
+  passiveDecayRate: 0.0025
   steam1: {fileID: 1682728516}
   steam2: {fileID: 505632103}
   steam3: {fileID: 1971176647}
@@ -139796,7 +139874,7 @@ MonoBehaviour:
   fillAmount: 1
   rewindAmount: 0.1
   rewindInterval: 1
-  passiveDecayRate: 0.005
+  passiveDecayRate: 0.0025
   steam1: {fileID: 1826746792}
   steam2: {fileID: 1825119821}
   steam3: {fileID: 1023837815}
