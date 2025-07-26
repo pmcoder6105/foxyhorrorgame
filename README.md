@@ -18,10 +18,9 @@
 
 ## 🧠 About the Game
 
-You’ve just started the night shift at a strange new job. Everything seemed simple...  
-Until the cameras start glitching. Something’s watching you.
+You took a late-night shift for some easy money - just monitor the cameras, keep the cranks tight, and sit tight until morning. But something's off. A tightly-crafted FNAF-inspired horror experience featuring FOXY where every second matters. Stay sharp, don't waste time, and survive till 6AM.
 
-> Monitor the cameras, wind the cranks, and survive till dawn as something hunts you in the dark.
+> Built by a high school game developer & FNAF fanatic
 
 ---
 
