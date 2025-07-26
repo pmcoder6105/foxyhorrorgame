@@ -103,8 +103,8 @@ namespace EasyPeasyFirstPersonController
 
             if (isLook)
             {
-                float mouseX = Input.GetAxis("Mouse X") * 10 * mouseSensitivity;
-                float mouseY = Input.GetAxis("Mouse Y") * 10 * mouseSensitivity;
+                float mouseX = Input.GetAxis("Mouse X") * 10 * mouseSensitivity * Time.deltaTime;
+                float mouseY = Input.GetAxis("Mouse Y") * 10 * mouseSensitivity * Time.deltaTime;
 
                 rotX += mouseX;
                 rotY -= mouseY;

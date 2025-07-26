@@ -27,8 +27,6 @@ public class NightTimer : MonoBehaviour
         {
             timeText.text = "6 AM";
             winObject.SetActive(true);
-            enabled = false;
-            return;
         }
 
         timeText.text = currentHour + " AM";

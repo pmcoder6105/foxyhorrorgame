@@ -85,9 +85,16 @@ public class FoxyController : MonoBehaviour
     {
         if (patrolPoints.Length == 0) return;
 
-        agent.destination = patrolPoints[currentPatrolIndex].position;
+        int nextIndex = currentPatrolIndex;
 
-        currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
+        // Keep trying until we get a different index
+        while (nextIndex == currentPatrolIndex && patrolPoints.Length > 1)
+        {
+            nextIndex = UnityEngine.Random.Range(0, patrolPoints.Length);
+        }
+
+        currentPatrolIndex = nextIndex;
+        agent.destination = patrolPoints[currentPatrolIndex].position;
     }
 
     void ChasePlayer()

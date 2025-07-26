@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using System.Collections;
@@ -36,9 +37,14 @@ public class CursorController : MonoBehaviour
     
     void Awake()
     {
-        GetComponent<FirstPersonController>().SetCursorVisibility(false);
+        
         if (interactionPrompt != null)
             interactionPrompt.SetActive(false);
+    }
+
+    private void Start()
+    {
+        GetComponent<FirstPersonController>().SetCursorVisibility(false);
     }
 
     void Update()
