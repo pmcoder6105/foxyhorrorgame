@@ -59,5 +59,3 @@ FOXY HEARS YOU was built with Unity, and if you find any bugs or suggestions, pl
 <p align="center">
   <sub>Made with ❤️ by Pratyush Mahadevaiah</sub>
 </p>
-
---
