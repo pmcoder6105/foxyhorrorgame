@@ -31,6 +31,8 @@ public class CursorController : MonoBehaviour
     [SerializeField] private AudioClip pillsSFX;
     [SerializeField] private GameObject infoPanel;
     [SerializeField] private AudioClip paperRustle;
+
+    [SerializeField] private GameObject pauseMenu;
     
     void Awake()
     {
@@ -45,6 +47,15 @@ public class CursorController : MonoBehaviour
         if (showDebugRay)
         {
             Debug.DrawRay(ray.origin, ray.direction * interactDistance, Color.green);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            //toggle on mouse
+            //toggle on pause
+            
+            GetComponent<FirstPersonController>().SetCursorVisibility(true);
+            pauseMenu.SetActive(true);
         }
 
         if (Physics.Raycast(ray, out hitInfo, interactDistance, interactableLayer))

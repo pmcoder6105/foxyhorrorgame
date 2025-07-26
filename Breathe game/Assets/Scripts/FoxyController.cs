@@ -36,6 +36,9 @@ public class FoxyController : MonoBehaviour
     [SerializeField] private GameObject jumpscareObject;
     [SerializeField] private CanvasGroup glitchVFX;
 
+    public float foxyWalkSpeed = 3.5f;
+    //public float foxyRunSpeed = 17.5f;
+
     void Start()
     {
         if (agent == null) agent = GetComponent<NavMeshAgent>();

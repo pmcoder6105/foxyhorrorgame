@@ -18,17 +18,6 @@ public class SceneFader : MonoBehaviour
 
     void Awake()
     {
-        // Persist this manager and its Canvas across scenes
-        if (instance == null)
-        {
-            instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
-
         if (gameFadeIn != null)
         {
             gameFadeIn.SetActive(true);
@@ -50,12 +39,11 @@ public class SceneFader : MonoBehaviour
     IEnumerator CreditsInumerator()
     {
         yield return new WaitForSeconds(4f);
-        
         creditsCanvas.SetActive(true);
         foxyBackground.GetComponent<TitleFlickerLogic>().canPlay = false;
     }
 
-    void Fade()
+    public void Fade()
     {
         GameObject fadeObj = Instantiate(fadeInObject);
         objectLayerIndex++;
