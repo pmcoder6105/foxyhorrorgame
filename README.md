@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="https://i.ibb.co/hT2wK9V/Itch-FOXYHEARSYOUIcon.png" width="200" alt="Game Logo" />
+  <img src="https://i.ibb.co/JwJMFmy6/FOXYHEARSYOUicon.png" width="200" alt="Game Logo" />
 </div>
 
-<h1 align="center">🎮 Your Game Title Here</h1>
+<h1 align="center">🎮 FOXY HEARS YOU</h1>
 
 <p align="center">
-  <em>A thrilling, atmospheric experience where survival is your only option.</em>  
+  <em>Monitor the cameras, wind the cranks, and survive till dawn as FOXY searches for you. A delightfully terrifying FNAF-fan game.</em>  
 </p>
 
 <p align="center">
