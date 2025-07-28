@@ -7,6 +7,7 @@ namespace TypingFXProFREE
     public class EffectManager : MonoBehaviour
     {
         //[SerializeField] String chosenColorHex;
+        [SerializeField] AudioClip[] typewriterSFX;
         public void ApplyEffect(string fullText, TextMeshProUGUI uiText,
         TextDisplay.EffectType effectType, float effectDuration)
 
@@ -80,6 +81,7 @@ namespace TypingFXProFREE
             foreach (char c in fullText.ToCharArray())
             {
                 uiText.text += c;
+                GetComponent<AudioSource>().PlayOneShot(typewriterSFX[Random.Range(0, typewriterSFX.Length)]);
                 yield return new WaitForSeconds(delayPerCharacter);
             }
         }
