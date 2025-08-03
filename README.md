@@ -31,8 +31,6 @@ You took a late-night shift for some easy money - just monitor the cameras, keep
 - 🐺 A terrifying AI-driven enemy that adapts to your actions.
 - 💡 Use limited tools to stay alive
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/D-JzxAvcnTI?si=EUdyf4oSGVculWIf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
 ---
 
 ## 🕹️ Controls
@@ -54,8 +52,10 @@ Head over to the game's itch.io page: https://krabbystudio.itch.io/foxy-hears-yo
 
 ## Some Cool Features!
 
-https://youtu.be/ZM3HH2LrcIs?si=NIp-shNskyiQ-6Vm
-https://youtu.be/e3SlMuxSqpc?si=Sq8Qqnn2ASWyGMlW
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/NIp-shNskyiQ-6Vm/0.jpg)](https://www.youtube.com/watch?v=NIp-shNskyiQ-6Vm)
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/Sq8Qqnn2ASWyGMlW/0.jpg)](https://www.youtube.com/watch?v=Sq8Qqnn2ASWyGMlW)
+
+---
 
 ## Final Notes
 
