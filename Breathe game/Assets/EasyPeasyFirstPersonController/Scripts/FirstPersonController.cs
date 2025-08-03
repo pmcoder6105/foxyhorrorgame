@@ -57,7 +57,7 @@ namespace EasyPeasyFirstPersonController
         private float bobTimer;
         private float defaultPosY;
         private Vector3 recoil = Vector3.zero;
-        private bool isLook = true, isMove = true;
+        public bool isLook = true, isMove = true;
         private float currentCameraHeight;
         private float currentBobOffset;
         private float currentFov;

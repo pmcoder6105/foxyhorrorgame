@@ -19,6 +19,8 @@ public class DestroyCurrentCamera : MonoBehaviour
     {
         GameObject.Find("FirstPersonController").GetComponent<FirstPersonController>().SetCursorVisibility(false);
         GameObject.Find("FirstPersonController").GetComponent<CursorController>().cursors.SetActive(true);
+        GameObject.Find("FirstPersonController").GetComponent<CursorController>().SetLook(true);
+        GameObject.Find("FirstPersonController").GetComponent<CursorController>().isLooking = false;
         //GameObject.Find("FirstPersonController").GetComponent<CursorController>().showInteractText = (true);
         GameObject.Find("Canvas").gameObject.transform.GetChild(0).gameObject.SetActive(true);
         Destroy(transform.root.gameObject);

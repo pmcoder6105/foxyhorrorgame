@@ -15845,7 +15845,7 @@ MonoBehaviour:
   fillAmount: 1
   rewindAmount: 0.1
   rewindInterval: 1
-  passiveDecayRate: 0.0025
+  passiveDecayRate: 0.005
   steam1: {fileID: 74912254}
   steam2: {fileID: 1050688098}
   steam3: {fileID: 272984986}
@@ -29916,7 +29916,7 @@ AudioSource:
   m_audioClip: {fileID: 8300000, guid: 42f6f9ac46b16bc4fad48f9c4a3c7b14, type: 3}
   m_Resource: {fileID: 8300000, guid: 42f6f9ac46b16bc4fad48f9c4a3c7b14, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -32765,6 +32765,9 @@ MonoBehaviour:
   infoPanel: {fileID: 476487551}
   paperRustle: {fileID: 8300000, guid: b72ae284d25854d10ac3ddfd7961b5f1, type: 3}
   pauseMenu: {fileID: 1032198020}
+  hasSeenInfo: 0
+  infoObject: {fileID: 1722840263}
+  isLooking: 0
 --- !u!114 &417777923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68467,6 +68470,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 417777920}
+        m_TargetAssemblyTypeName: CursorController, Assembly-CSharp
+        m_MethodName: SetIsLooking
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 417777920}
+        m_TargetAssemblyTypeName: CursorController, Assembly-CSharp
+        m_MethodName: SetLook
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &908069030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92068,7 +92095,7 @@ MonoBehaviour:
   fillAmount: 1
   rewindAmount: 0.1
   rewindInterval: 1
-  passiveDecayRate: 0.0025
+  passiveDecayRate: 0.005
   steam1: {fileID: 2095374237}
   steam2: {fileID: 2073429568}
   steam3: {fileID: 1169092800}
@@ -106989,7 +107016,7 @@ AudioSource:
   m_audioClip: {fileID: 8300000, guid: ea990ad4fac7d984b8a38eefe8c40f75, type: 3}
   m_Resource: {fileID: 8300000, guid: ea990ad4fac7d984b8a38eefe8c40f75, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -133992,6 +134019,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 417777920}
+        m_TargetAssemblyTypeName: CursorController, Assembly-CSharp
+        m_MethodName: SetIsLooking
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 417777920}
+        m_TargetAssemblyTypeName: CursorController, Assembly-CSharp
+        m_MethodName: SetLook
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1831345626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136729,7 +136780,7 @@ MonoBehaviour:
   fillAmount: 1
   rewindAmount: 0.1
   rewindInterval: 1
-  passiveDecayRate: 0.0025
+  passiveDecayRate: 0.005
   steam1: {fileID: 1682728516}
   steam2: {fileID: 505632103}
   steam3: {fileID: 1971176647}
@@ -139874,7 +139925,7 @@ MonoBehaviour:
   fillAmount: 1
   rewindAmount: 0.1
   rewindInterval: 1
-  passiveDecayRate: 0.0025
+  passiveDecayRate: 0.005
   steam1: {fileID: 1826746792}
   steam2: {fileID: 1825119821}
   steam3: {fileID: 1023837815}

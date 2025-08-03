@@ -65,6 +65,10 @@ public class SceneFader : MonoBehaviour
         // Fade out screen & fade IN loading icon
         
         Fade();
+        if (index == 0)
+        {
+            objectLayerIndex = 0;
+        }
         yield return new WaitForSeconds(4f);
 
         SceneManager.LoadScene(index);

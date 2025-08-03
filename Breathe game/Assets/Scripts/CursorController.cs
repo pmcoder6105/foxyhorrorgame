@@ -34,6 +34,11 @@ public class CursorController : MonoBehaviour
     [SerializeField] private AudioClip paperRustle;
 
     [SerializeField] private GameObject pauseMenu;
+
+    public bool hasSeenInfo = false;
+    [SerializeField] private GameObject infoObject;
+
+    public bool isLooking = false;
     
     void Awake()
     {
@@ -60,8 +65,12 @@ public class CursorController : MonoBehaviour
         {
             //toggle on mouse
             //toggle on pause
+
+            if (isLooking)
+                return;
             
             GetComponent<FirstPersonController>().SetCursorVisibility(true);
+            GetComponent<FirstPersonController>().isLook = false;
             pauseMenu.SetActive(true);
         }
 
@@ -79,12 +88,15 @@ public class CursorController : MonoBehaviour
                 if (hitInfo.collider.name == "Personal Computer")
                 {
                     interactiveText.text = "Cameras";
+                    
                     if (Input.GetKeyDown(KeyCode.E) && currentCamera == null)
                     {
                         SetCameraLogic();
+                        GetComponent<FirstPersonController>().isLook = false;
                         //interactionPrompt.SetActive(false);
                         //showInteractText = false;
                         cursors.SetActive(false);
+                        isLooking = true;
                     }
                 } else if (hitInfo.collider.name == "PillsTube")
                 {
@@ -119,9 +131,12 @@ public class CursorController : MonoBehaviour
                     interactiveText.text = "Info";
                     if (Input.GetKeyDown(KeyCode.E))
                     {
-                        Destroy(hitInfo.collider.gameObject);
+                        
                         //Show info panel
+                        GetComponent<FirstPersonController>().isLook = false;
+                        isLooking = true;
                         infoPanel.SetActive(true);
+                        hasSeenInfo = true;
                         GetComponent<AudioSource>().PlayOneShot(paperRustle);
                         GetComponent<FirstPersonController>().SetCursorVisibility(true);
                     }
@@ -147,6 +162,12 @@ public class CursorController : MonoBehaviour
         {
             interactionPrompt.SetActive(false);
             normalCursor.SetActive(true);
+            //GetComponent<FirstPersonController>().isLook = true;
+            if (hasSeenInfo)
+            {
+                Destroy(infoObject);
+                isCranking = false;
+            }
             if (isCranking)
             {
                 isCranking = false;
@@ -168,5 +189,15 @@ public class CursorController : MonoBehaviour
         yield return new WaitForSeconds(10f);
         GetComponent<FirstPersonController>().walkSpeed = 3;
         gameObject.GetComponent<FirstPersonController>().sprintSpeed = 5;
+    }
+
+    public void SetLook(bool canLook)
+    {
+        GetComponent<FirstPersonController>().isLook = canLook;
+    }
+
+    public void SetIsLooking(bool boolValue)
+    {
+        isLooking = boolValue;
     }
 }
