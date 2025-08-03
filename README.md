@@ -31,7 +31,7 @@ You took a late-night shift for some easy money - just monitor the cameras, keep
 - 🐺 A terrifying AI-driven enemy that adapts to your actions.
 - 💡 Use limited tools to stay alive
 
-[![Trailer](https://img.youtube.com/vi/D-JzxAvcnTI/0.jpg)](https://www.youtube.com/watch?v=D-JzxAvcnTI)
+<iframe width="560" height="315" src="https://www.youtube.com/embed/D-JzxAvcnTI?si=EUdyf4oSGVculWIf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ---
 
