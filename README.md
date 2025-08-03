@@ -31,6 +31,8 @@ You took a late-night shift for some easy money - just monitor the cameras, keep
 - 🐺 A terrifying AI-driven enemy that adapts to your actions.
 - 💡 Use limited tools to stay alive
 
+https://www.youtube.com/watch?v=D-JzxAvcnTI
+
 ---
 
 ## 🕹️ Controls
@@ -46,14 +48,20 @@ You took a late-night shift for some easy money - just monitor the cameras, keep
 
 ## 🚀 Getting Started
 
-Head over to the game's itch.io page:
-Or Steam:
+Head over to the game's itch.io page: https://krabbystudio.itch.io/foxy-hears-you
 
 ---
+
+## Some Cool Features!
+
+https://youtu.be/ZM3HH2LrcIs?si=NIp-shNskyiQ-6Vm
+https://youtu.be/e3SlMuxSqpc?si=Sq8Qqnn2ASWyGMlW
 
 ## Final Notes
 
 FOXY HEARS YOU was built with Unity, and if you find any bugs or suggestions, please feel free to email pratyush.mahadevaiah@gmail.com. This project is **proprietary**. All rights reserved. Do NOT redistribute, reuse, or modify without explicit permission from the author.
+
+---
 
 <p align="center">
   <sub>Made with ❤️ by Pratyush Mahadevaiah</sub>
