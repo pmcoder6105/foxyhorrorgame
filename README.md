@@ -46,14 +46,15 @@ You took a late-night shift for some easy money - just monitor the cameras, keep
 
 ## 🚀 Getting Started
 
-Head over to the game's itch.io page:
-Or Steam:
+Head over to the game's itch.io page: https://krabbystudio.itch.io/foxy-hears-you
 
 ---
 
 ## Final Notes
 
 FOXY HEARS YOU was built with Unity, and if you find any bugs or suggestions, please feel free to email pratyush.mahadevaiah@gmail.com. This project is **proprietary**. All rights reserved. Do NOT redistribute, reuse, or modify without explicit permission from the author.
+
+---
 
 <p align="center">
   <sub>Made with ❤️ by Pratyush Mahadevaiah</sub>
