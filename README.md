@@ -50,13 +50,6 @@ Head over to the game's itch.io page: https://krabbystudio.itch.io/foxy-hears-yo
 
 ---
 
-## Some Cool Features!
-
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/NIp-shNskyiQ-6Vm/0.jpg)](https://www.youtube.com/watch?v=NIp-shNskyiQ-6Vm)
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/Sq8Qqnn2ASWyGMlW/0.jpg)](https://www.youtube.com/watch?v=Sq8Qqnn2ASWyGMlW)
-
----
-
 ## Final Notes
 
 FOXY HEARS YOU was built with Unity, and if you find any bugs or suggestions, please feel free to email pratyush.mahadevaiah@gmail.com. This project is **proprietary**. All rights reserved. Do NOT redistribute, reuse, or modify without explicit permission from the author.
