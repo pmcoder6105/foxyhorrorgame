@@ -15,12 +15,6 @@ public class TitleFlickerLogic : MonoBehaviour
         aS = this.GetComponent<AudioSource>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
     public void FlickerSFX()
     {
         if (canPlay)

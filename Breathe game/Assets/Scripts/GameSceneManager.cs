@@ -8,11 +8,7 @@ public class GameSceneManager : MonoBehaviour
     [SerializeField] SaveAndLoadNight saveData;
     [SerializeField] SceneFader sceneFader;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    
 
     // Update is called once per frame
     void Update()
@@ -31,7 +27,6 @@ public class GameSceneManager : MonoBehaviour
         else
         {
             sceneFader.LoadScene(scene);
-            //SceneManager.LoadScene(scene);
         }
         
         
@@ -62,8 +57,7 @@ public class GameSceneManager : MonoBehaviour
                 if (deleteKeyHoldTime >= requiredHoldTime)
                 {
                     Debug.Log("Delete key held for 5 seconds. Trigger your logic here.");
-                    deleteKeyHoldTime = 0f; // Prevents it from repeating
-                    // Insert your custom logic here (e.g., PlayerPrefs.DeleteAll();)
+                    deleteKeyHoldTime = 0f;
                     PlayerPrefs.DeleteAll();
                     deleteText.text += "...";
                     StartCoroutine(nameof(ResetDeleteText));
@@ -71,7 +65,7 @@ public class GameSceneManager : MonoBehaviour
             }
             else
             {
-                deleteKeyHoldTime = 0f; // Reset if key is released
+                deleteKeyHoldTime = 0f;
             }
         }
     }
