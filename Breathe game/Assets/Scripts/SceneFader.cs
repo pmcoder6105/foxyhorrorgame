@@ -50,7 +50,7 @@ public class SceneFader : MonoBehaviour
         Debug.Log(objectLayerIndex);
         fadeObj.GetComponent<Canvas>().sortingOrder = objectLayerIndex;
 
-        //StartCoroutine(DestroyFade(fadeObj));
+        
 
     }
 

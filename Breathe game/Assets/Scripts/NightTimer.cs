@@ -23,6 +23,11 @@ public class NightTimer : MonoBehaviour
         if (currentHour > 12 && currentHour < 24)
             currentHour -= 12;
 
+
+
+
+
+
         if (hourProgress >= 6)
         {
             timeText.text = "6 AM";

@@ -9,7 +9,7 @@ public class TitleFlickerLogic : MonoBehaviour
     public bool canPlay = true;
     [SerializeField] AudioClip[] aCs;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Start()
     {
         aS = this.GetComponent<AudioSource>();

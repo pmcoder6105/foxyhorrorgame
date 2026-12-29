@@ -13,14 +13,6 @@ public class SaveAndLoadNight : MonoBehaviour
         ApplyNightDifficulty(night);
     }
 
-    void CompleteNight()
-    {
-        int currentNight = LoadNightProgress();
-        if (currentNight < 3) {SaveNightProgress(currentNight + 1);}
-        
-        
-    }
-
     void ApplyNightDifficulty(int night)
     {
         if (SceneManager.GetActiveScene().buildIndex == 0)
@@ -41,6 +33,16 @@ public class SaveAndLoadNight : MonoBehaviour
         }
     }
 
+    void CompleteNight()
+    {
+        int currentNight = LoadNightProgress();
+        if (currentNight < 3) {SaveNightProgress(currentNight + 1);}
+        
+        
+    }
+
+    
+
     // Update is called once per frame
     void Update()
     {
@@ -52,15 +54,17 @@ public class SaveAndLoadNight : MonoBehaviour
         PlayerPrefs.SetInt("Night", currentNight);
         PlayerPrefs.Save();
     }
+
+    public int LoadNightProgress()
+    {
+        return PlayerPrefs.GetInt("Night", 1); // default to Night 1
+       
+    }
     
     public void ResetProgress()
     {
         PlayerPrefs.DeleteKey("Night");
     }
     
-    public int LoadNightProgress()
-    {
-        return PlayerPrefs.GetInt("Night", 1); // default to Night 1
-       
-    }
+    
 }

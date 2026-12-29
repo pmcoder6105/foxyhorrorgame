@@ -7,7 +7,7 @@ public class Billboard : MonoBehaviour
     void LateUpdate()
     {
         Vector3 lookDirection = cameraTransform.position - transform.position;
-        lookDirection.y = 0; // Lock vertical rotation
+        lookDirection.y = 0;
 
         if (lookDirection.sqrMagnitude > 0.001f)
         {
